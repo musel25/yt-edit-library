@@ -1,14 +1,14 @@
 # YouTube Editing Library
 
-A local library for AI-assisted YouTube editing. Use it to review a draft, test changes to specific scenes, and find references and reusable media for the edit.
+A local discovery library for YouTube editing. Use it to study creator references, find reusable clips and sounds, and track editing tool updates. Use the separate `yt_edit` project to turn recordings into edited videos.
 
 ## Start here
 
-Open this repository as a project in Codex or Claude Code. Give the agent the footage or draft and ask for a review.
+Open this repository as a project in Codex or Claude Code. Give the agent a topic or an edit question.
 
-> Run the editing workflow on this draft. Check whether the viewer can understand the opening and read the first demo on a phone. Show me the current draft and the decisions in the local review page.
+> Run a discovery pass for making terminal demos readable on a phone. Check the existing catalog. Save useful references and tell me what to try.
 
-You can also ask for targeted research or a feed scan as a separate task. Both can run without draft footage.
+For a question from `yt_edit`, include the draft version and time if available. Run a feed scan when you want to check what creators and tools have released.
 
 The repository has instructions for both agents. On a new checkout, use `uv sync --locked` to prepare Python. The tools need Python 3.11 or later and `uv`. Install FFmpeg to import and validate media.
 
