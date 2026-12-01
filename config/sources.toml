@@ -1,0 +1,35 @@
+# The date window applies to feeds. The starting references enter the queue once.
+[[baselines]]
+title = "THE world's shortest Claude Code course (5 mins)"
+url = "https://www.youtube.com/watch?v=8c6JZ18W0Bo"
+published = "2026-11-01"
+
+[[baselines]]
+title = "I Tested The Viral Github Repo That Reverse Engineers Anything"
+url = "https://www.youtube.com/watch?v=dAzs_rU6080"
+published = "2026-10-10"
+
+[[baselines]]
+title = "I Gave My Goldfish $50,000 to Trade Stocks"
+url = "https://www.youtube.com/watch?v=USKD3vPD6ZA"
+published = "2022-03-31"
+
+[[feeds]]
+name = "Nick Saraev"
+kind = "reference"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCbo-KbSjJDG6JWQ_MTZ_rNA"
+
+[[feeds]]
+name = "Michael Reeves"
+kind = "reference"
+url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCtHaxi4GTYDpJgMSGy7AeSw"
+
+[[feeds]]
+name = "HyperFrames releases"
+kind = "update"
+url = "https://github.com/heygen-com/hyperframes/releases.atom"
+
+[[feeds]]
+name = "whisper.cpp releases"
+kind = "update"
+url = "https://github.com/ggml-org/whisper.cpp/releases.atom"

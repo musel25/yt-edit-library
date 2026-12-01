@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Editing Library</title>
+<style>
+  :root { color-scheme: light; --paper: #f7f6f0; --ink: #172721; --muted: #4a6054; --line: #ccd7cf; --accent: #115541; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+  main { width: min(70rem, calc(100% - 2.5rem)); margin: 0 auto; padding: 3.5rem 0; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: 2.4rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+  h2 { font-size: 1.4rem; letter-spacing: -.02em; }
+  h3 { font-size: 1.12rem; line-height: 1.3; overflow-wrap: anywhere; }
+  a { color: var(--accent); text-underline-offset: .16em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :where(a, input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::selection { background: #cbe9d8; color: var(--ink); }
+  .subhead { margin-top: .65rem; max-width: 65ch; color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 1.4rem 0 1.9rem; }
+  .filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; padding: 1.1rem 0; border-block: 1px solid var(--line); }
+  label { display: grid; gap: .35rem; font-weight: 650; font-size: .9rem; }
+  :where(input, select) { min-width: 0; width: 100%; padding: .62rem .7rem; font: 1rem system-ui; color: var(--ink); background: #fff; border: 1px solid #778d80; border-radius: 6px; }
+  section { margin-top: 2.4rem; }
+  .results, .meta, .empty { font-size: .91rem; color: var(--muted); }
+  .results { margin-top: .7rem; }
+  .entry, .run { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+  .entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: .6rem 2rem; }
+  .meta { margin: .35rem 0; }
+  .tag { display: inline-block; color: var(--accent); font-size: .87rem; }
+  .evidence { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .6rem; max-width: 72ch; }
+  .entry a + a { margin-left: .85rem; }
+  :where(audio, video) { display: block; width: 100%; }
+  video { height: auto; border-radius: 6px; background: #182822; }
+  audio { margin-top: .4rem; }
+  summary { cursor: pointer; font-weight: 650; }
+  details .evidence { padding-left: .5rem; }
+  .empty { margin-top: .7rem; }
+  [hidden] { display: none !important; }
+  @media (max-width: 42rem) {
+    main { width: calc(100% - 2rem); padding-top: 2rem; }
+    .filters { grid-template-columns: 1fr 1fr; }
+    .filters label:first-child { grid-column: 1 / -1; }
+    .entry { grid-template-columns: 1fr; }
+    h1 { font-size: 1.95rem; }
+  }
+</style>
+<main>
+  <header>
+    <h1>YouTube Editing Library</h1>
+    <p class="subhead">Review new finds, play saved media, and trace an edit idea to its source.</p>
+    <nav aria-label="Library sections"><a href="#entries">Catalog</a><a href="#runs">Run notes</a><a href="catalog.json">Export JSON</a><!-- RULE_LINK --></nav>
+  </header>
+  <div class="filters" id="catalog-filters" hidden>
+    <label>Search <input id="query" type="search" placeholder="Title, tag, or notes"></label>
+    <label>Kind <select id="kind"><option value="">All kinds</option><option value="reference">Reference</option><option value="update">Update</option><option value="clip">Clip</option><option value="sound">Sound</option></select></label>
+    <label>Status <select id="status"><option value="">All statuses</option><option value="candidate">Candidate</option><option value="reviewed">Reviewed</option><option value="saved">Saved</option><option value="skipped">Skipped</option></select></label>
+  </div>
+  <section id="entries" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Catalog</h2>
+    <p class="results" id="results" role="status"></p>
+    <!-- ENTRIES -->
+  </section>
+  <section id="runs" aria-labelledby="runs-title">
+    <h2 id="runs-title">Run notes</h2>
+    <!-- RUNS -->
+  </section>
+</main>
+<script>
+  const controls = document.querySelector('#catalog-filters');
+  const search = document.querySelector('#query');
+  const kind = document.querySelector('#kind');
+  const status = document.querySelector('#status');
+  const entries = [...document.querySelectorAll('.entry')];
+  function filter() {
+    const words = search.value.toLowerCase().trim().split(/\s+/);
+    let visible = 0;
+    for (const entry of entries) {
+      const matches = (!kind.value || kind.value === entry.dataset.kind)
+        && (!status.value || status.value === entry.dataset.status)
+        && words.every(word => entry.textContent.toLowerCase().includes(word));
+      entry.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    document.querySelector('#results').textContent = visible
+      ? `${visible} of ${entries.length} entries`
+      : 'No entries match these filters.';
+  }
+  if (entries.length) {
+    controls.hidden = false;
+    search.addEventListener('input', filter);
+    kind.addEventListener('change', filter);
+    status.addEventListener('change', filter);
+    filter();
+  }
+</script>
