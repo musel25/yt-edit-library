@@ -22,6 +22,14 @@
   label { display: grid; gap: .35rem; font-weight: 650; font-size: .9rem; }
   :where(input, select) { min-width: 0; width: 100%; padding: .62rem .7rem; font: 1rem system-ui; color: var(--ink); background: #fff; border: 1px solid #778d80; border-radius: 6px; }
   section { margin-top: 2.4rem; }
+  #current-edit { margin: 0 0 2rem; padding-bottom: 1.7rem; border-bottom: 1px solid var(--line); }
+  #current-edit h2 { overflow-wrap: anywhere; }
+  #current-draft { aspect-ratio: auto 16 / 9; }
+  .edit-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.2rem 2rem; margin-top: 1.1rem; }
+  .edit-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .55rem; }
+  .edit-decisions { margin: .45rem 0 0; padding-left: 1.2rem; overflow-wrap: anywhere; }
+  .edit-decisions li + li { margin-top: .75rem; }
+  .edit-time { font-variant-numeric: tabular-nums; }
   .results, .meta, .empty { font-size: .91rem; color: var(--muted); }
   .results { margin-top: .7rem; }
   .entry, .run { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
@@ -41,16 +49,16 @@
     main { width: calc(100% - 2rem); padding-top: 2rem; }
     .filters { grid-template-columns: 1fr 1fr; }
     .filters label:first-child { grid-column: 1 / -1; }
-    .entry { grid-template-columns: 1fr; }
+    .entry, .edit-layout { grid-template-columns: minmax(0, 1fr); }
     h1 { font-size: 1.95rem; }
   }
 </style>
 <main>
   <header>
     <h1>YouTube Editing Library</h1>
-    <p class="subhead">Review new finds, play saved media, and trace an edit idea to its source.</p>
     <nav aria-label="Library sections"><a href="#entries">Catalog</a><a href="#runs">Run notes</a><a href="catalog.json">Export JSON</a><!-- RULE_LINK --></nav>
   </header>
+  <!-- CURRENT_EDIT -->
   <div class="filters" id="catalog-filters" hidden>
     <label>Search <input id="query" type="search" placeholder="Title, tag, or notes"></label>
     <label>Kind <select id="kind"><option value="">All kinds</option><option value="reference">Reference</option><option value="update">Update</option><option value="clip">Clip</option><option value="sound">Sound</option></select></label>
@@ -93,4 +101,23 @@
     status.addEventListener('change', filter);
     filter();
   }
+  document.querySelector('#current-edit')?.addEventListener('click', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const link = event.target.closest('a');
+    if (link?.hasAttribute('data-catalog-link')) {
+      const item = document.getElementById(link.hash.slice(1));
+      if (item?.closest('.entry')?.hidden) {
+        search.value = kind.value = status.value = '';
+        filter();
+      }
+    }
+    if (link?.hasAttribute('data-time')) {
+      const draft = document.querySelector('#current-draft');
+      if (!draft.error) {
+        event.preventDefault();
+        draft.currentTime = Number(link.dataset.time);
+        draft.focus();
+      }
+    }
+  });
 </script>

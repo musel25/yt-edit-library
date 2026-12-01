@@ -142,3 +142,49 @@ url = "https://youtu.be/8c6JZ18W0Bo"
         self.assertIn('First run', html)
         self.assertIn('Observed a cut at 00:12.', html)
         self.assertTrue(json.loads((page.parent / 'catalog.json').read_text())['entries'])
+
+    def test_review_puts_the_draft_and_decisions_before_the_catalog(self):
+        source, _ = self.library.record('reference', 'https://example.org/crop', 'Crop a result')
+        edit = self.library.directory / 'edits' / 'demo'
+        edit.mkdir(parents=True)
+        (edit / 'cut #2.mp4').touch()
+        (edit / 'notes.md').touch()
+        (self.library.directory / 'current-edit.json').write_text(json.dumps({
+            'title': 'Compare <two> results', 'promise': 'Read both values', 'version': 'v02',
+            'draft': 'edits/demo/cut #2.mp4', 'notes': 'edits/demo/notes.md',
+            'decisions': [{'at': 74, 'question': 'Can you read both values?', 'references': [source['id']]}],
+        }))
+
+        html = write_review(self.library).read_text()
+        self.assertLess(html.index('Compare &lt;two&gt; results'), html.index('id="entries"'))
+        self.assertIn('Read both values', html)
+        self.assertIn('v02', html)
+        self.assertIn('src="../edits/demo/cut%20%232.mp4"', html)
+        self.assertIn('href="../edits/demo/cut%20%232.mp4#t=74"', html)
+        self.assertIn('01:14', html)
+        self.assertIn('Can you read both values?', html)
+        self.assertIn('href="#item-1"', html)
+        self.assertIn('href="../edits/demo/notes.md"', html)
+
+    def test_review_reports_an_invalid_draft_path_and_still_exports_the_catalog(self):
+        self.library.record('reference', 'https://example.org/lesson', 'Existing library item')
+        (self.root / 'outside.mp4').touch()
+        (self.library.directory / 'current-edit.json').write_text(json.dumps({
+            'title': 'A cut', 'promise': 'See a result', 'version': 'v01',
+            'draft': '../outside.mp4', 'decisions': [],
+        }))
+
+        html = write_review(self.library).read_text()
+        self.assertIn('Current edit unavailable', html)
+        self.assertNotIn('src="../../outside.mp4"', html)
+        self.assertIn('Existing library item', html)
+
+    def test_review_can_recover_from_invalid_unicode_in_the_current_edit(self):
+        (self.library.directory / 'cut.mp4').touch()
+        (self.library.directory / 'current-edit.json').write_text(json.dumps({
+            'title': '\ud800', 'promise': 'See a result', 'version': 'v01', 'draft': 'cut.mp4',
+        }))
+
+        page = write_review(self.library)
+        self.assertIn('Current edit unavailable', page.read_text())
+        self.assertTrue((page.parent / 'catalog.json').is_file())

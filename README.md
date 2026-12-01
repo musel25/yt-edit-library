@@ -1,25 +1,27 @@
 # YouTube Editing Library
 
-A local research and media library for AI-assisted YouTube editing. The agent researches recent references and tool updates, finds reusable clips and sounds, and keeps a record you can inspect.
+A local library for AI-assisted YouTube editing. Use it to review a draft, test changes to specific scenes, and find references and reusable media for the edit.
 
 ## Start here
 
-Open this repository as a project in Codex or Claude Code. Tell the agent:
+Open this repository as a project in Codex or Claude Code. Give the agent the footage or draft and ask for a review.
 
-> Run the editing library workflow. Look for new references, tool updates, clips, and sounds. Show me what you found in the local review page.
+> Run the editing workflow on this draft. Check whether the viewer can understand the opening and read the first demo on a phone. Show me the current draft and the decisions in the local review page.
+
+You can also ask for targeted research or a feed scan as a separate task. Both can run without draft footage.
 
 The repository has instructions for both agents. On a new checkout, use `uv sync --locked` to prepare Python. The tools need Python 3.11 or later and `uv`. Install FFmpeg to import and validate media.
 
 ## Inspect your library
 
-Open **`.library/review/index.html`** after a run. It works from disk. Search or filter the catalog, play clips and sounds, and open the original sources and licenses. The page also links to the run notes and a JSON export. To update it by hand:
+Open **`.library/review/index.html`** after a run. It works from disk. When you set a [current draft](docs/workflow.md#review-the-current-draft), the player and decisions appear above the catalog. You can also search the catalog, play saved media, and open sources, licenses, and run notes. To update the page by hand, run these commands.
 
 ```sh
 uv run --locked python -m editing_library review
 xdg-open .library/review/index.html
 ```
 
-The first feed scan queues two Nick Saraev references and one Michael Reeves reference. Later scans return only newly added entries inside the selected date window. Edit [the feed configuration](config/sources.toml) to follow another creator or release feed. The agent also uses targeted search for fresh techniques and relevant assets.
+Edit [the feed configuration](config/sources.toml) to follow more creators or software releases. The first scan queues three starting references. Later scans report new entries within the date window.
 
 - [Runbook and command examples](docs/workflow.md)
 - [Baseline editing rules](docs/editing-rules.md)
