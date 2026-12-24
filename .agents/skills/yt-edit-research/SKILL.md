@@ -12,7 +12,7 @@ Read [the workflow](../../../docs/workflow.md) for the commands and evidence for
 1. Start with the question. For an edit, use the draft version and time if available. Inspect the relevant moment when the user provides it.
 2. Search the existing catalog and queue first. Check `seen URL` and use `find` for mirrors and repeated ideas before adding a new source.
 3. Study the relevant part of each original reference. Record what the viewer sees and hears, the cut or hold, and the source timestamp. If you have only captions, chapters, or a written account, state what they verify. Use `study` for supported findings and `skip` with a reason for unsuitable candidates.
-4. For a clip or sound, verify the specific file and reuse terms. For owned footage, keep the filename and source time range. Use `import-asset` for a playable file with verified provenance.
+4. For a clip or sound, verify the file and its source. For local footage, keep the filename and source time range. Use `import-asset` for a playable file with verified provenance.
 5. Run `finish` and link the review page. For an edit, return the catalog IDs, source times, and one specific change to try. Record test results when the edit has supplied them. Save confirmed preferences in `.library/style-rules.md` with the edit and time that support them.
 
 ## Feed maintenance

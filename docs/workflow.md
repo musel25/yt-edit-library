@@ -5,8 +5,8 @@ Open this checkout in Codex or Claude Code. Ask the agent to research a topic, s
 ## Research for a topic or an edit
 
 1. Start with the question. For an edit, include the draft version and time if available. For example, ask how to make two benchmark values readable on a phone at `v02 · 01:15`.
-2. Check the saved catalog and candidate queue before searching for new sources. Search for a clip or sound that fills a specific gap. Verify its source and reuse terms before you save it.
-3. Record the evidence and refresh the review page. For an edit, give `yt_edit` the relevant catalog IDs, source time ranges, local paths for saved media, reuse and credit terms, and one change to try. Compare the drafts in `yt_edit` and save the result here if it helps future research.
+2. Check the saved catalog and candidate queue before searching for new sources. Search for a clip or sound that fills a specific gap. Verify its source before you save it.
+3. Record the evidence and refresh the review page. For an edit, give `yt_edit` the relevant catalog IDs, source time ranges, local paths for saved media, and one change to try. Compare the drafts in `yt_edit` and save the result here if it helps future research.
 
 From another checkout on this machine, use the library's project directory to open the same catalog.
 
@@ -53,7 +53,7 @@ uv run --locked python -m editing_library seen 'https://youtu.be/8c6JZ18W0Bo?t=2
 
 The default window is 30 days. The program uses the publication date if the feed supplies one, and the update date otherwise. Keep the date and link to the original release when you record a software update. Give different versions their own source links. Group releases that describe the same practical change in the run summary. Use `find` to identify mirrors and repeated advice that has a different URL.
 
-Before reviewing or downloading an item, look up its URL with `seen`. A `null` result means the URL is new to this library. For a clip or sound that can fill a gap, record its original asset page first. Add a preview or download only from a source that allows reuse for the project. This command creates a candidate in the local catalog.
+Before reviewing or downloading an item, look up its URL with `seen`. A `null` result means the URL is new to this library. For a clip or sound that can fill a gap, record its original asset page first. This command creates a candidate in the local catalog.
 
 ```sh
 uv run --locked python -m editing_library record clip 'https://example.org/clip' \
@@ -82,20 +82,16 @@ uv run --locked python -m editing_library skip 2 --notes .library/skip-notes.md
 
 ## Bring in a clip or sound
 
-Look in the local catalog by role first. Then check [Pexels](https://www.pexels.com/license/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia), or [Freesound](https://freesound.org/help/faq/) for a genuine gap. Check the asset's own page and terms. For YouTube music and effects, use the [YouTube Audio Library](https://support.google.com/youtube/answer/3376882?hl=en) and copy any required credit. A creator's video can teach a technique. Reusing its footage or audio requires separate rights.
+Look in the local catalog by role first. If you need more material, search Pexels, Wikimedia Commons, Freesound or the YouTube Audio Library. Open the source page to check the file.
 
 Keep working downloads and user footage outside Git. Import a short reusable excerpt of owned footage with notes that name the original and its source range. Use MP4 or WebM for clips and WAV or MP3 for sound when you want broad browser playback.
 
 ```sh
 uv run --locked python -m editing_library import-asset clip /path/to/boot.mp4 \
   --owned --title 'Old PC boots' --tags 'boot, hardware, wide'
-uv run --locked python -m editing_library import-asset sound /path/to/click.wav \
-  --title 'Soft key click' --url 'https://example.org/asset' \
-  --license CC0 --license-url 'https://creativecommons.org/publicdomain/zero/1.0/' \
-  --tags 'typing, quiet'
 ```
 
-Use the real asset URL in the second command. Give `--credit` for licenses other than CC0 or public domain. The importer checks the file with FFprobe and copies it into the local library. The canonical URL and file hash catch repeat imports from renamed files. An archive or alternate encode may have a different hash, so check similar entries with `find` before downloading.
+The importer checks the file with FFprobe and copies it into the local library. The canonical URL and file hash catch repeat imports from renamed files. An archive or alternate encode may have a different hash, so check similar entries with `find` before downloading.
 
 ## Finish and review
 
