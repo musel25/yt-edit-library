@@ -1,5 +1,9 @@
 # YouTube Editing Library
 
+For editorial judgment, read the [shared editing rules](docs/editing-rules.md) and any relevant local feedback.
+
+For setup and repeat runs use the [library guide](README.md). Follow the research workflow below for new material.
+
 Use this checkout for discovery, reference studies, reusable media, and feed maintenance. Use the separate `yt_edit` project for work that turns raw recordings into a video. Keep the source footage, editable timeline, and production exports with that edit.
 
 When the user asks you to run the library, read [the research skill](.agents/skills/yt-edit-research/SKILL.md) and follow [the runbook](docs/workflow.md). Use `uv run --locked python -m editing_library` for persistent records. Use the same local library in each session.
