@@ -14,7 +14,7 @@ The repository has instructions for both agents. On a new checkout, use `uv sync
 
 ## Inspect your library
 
-Open **`.library/review/index.html`** after a run. It works from disk. When you set a [current draft](docs/workflow.md#review-the-current-draft), the player and decisions appear above the catalog. You can also search the catalog, play saved media, and open sources, licenses, and run notes. To update the page by hand, run these commands.
+Open **`.library/review/index.html`** after a run. It works from disk. When you set a [current draft](docs/workflow.md#review-the-current-draft), the player and decisions appear above the catalog. You can also search the catalog, play saved media, and open sources and run notes. To update the page by hand, run these commands.
 
 ```sh
 uv run --locked python -m editing_library review
